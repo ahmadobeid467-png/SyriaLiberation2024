@@ -1,19 +1,20 @@
-name: Acquire activation file
+name: Request Unity License File
 on:
   workflow_dispatch:
   push:
+    branches: [ main ]
     paths:
       - '.github/workflows/request-activation.yml'
 jobs:
   activation:
-    name: Request manual activation file
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Request manual activation file
         id: getManualLicenseFile
         uses: game-ci/unity-request-activation-file@v2
-      - name: Expose as artifact
+      - name: Upload ALF artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ steps.getManualLicenseFile.outputs.filePath }}
+          name: unity-activation-file
           path: ${{ steps.getManualLicenseFile.outputs.filePath }}
