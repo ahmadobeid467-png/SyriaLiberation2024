@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Request manual activation file
-        uses: game-ci/docker-request-activation-file@v2
+        uses: game-ci/docker-activate@v2
         with:
           unityVersion: 2022.3.40f1
           targetPlatform: Android
