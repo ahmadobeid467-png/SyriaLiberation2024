@@ -6,12 +6,20 @@ jobs:
     name: Request Activation File
     runs-on: ubuntu-latest
     steps:
-      - name: Request manual activation file
-        id: getManualLicenseFile
-        uses: game-ci/unity-request-activation-file@v2
+      - name: Generate .alf file via Docker
+        run: |
+          docker run --rm \
+            -v "$(pwd):/workspace" \
+            unityci/editor:2022.3.40f1-android-3 \
+            xvfb-run --auto-servernum --server-args='-screen 0 640x480x24' \
+            /opt/unity/Editor/Unity \
+            -quit -batchmode -nographics \
+            -createManualActivationFile \
+            -logFile /dev/stdout || true
+          ls -la
 
       - name: Upload activation file
         uses: actions/upload-artifact@v4
         with:
           name: unity-activation-file
-          path: ${{ steps.getManualLicenseFile.outputs.filePath }}
+          path: "*.alf"
