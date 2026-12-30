@@ -26,8 +26,7 @@ jobs:
         with:
           unityVersion: 2022.3.40f1
           targetPlatform: Android
-          androidAppBundle: false
-          androidExportType: androidApk
+          androidExportType: androidPackage
           buildName: SyriaLiberation2024
 
       - name: Upload APK artifact
