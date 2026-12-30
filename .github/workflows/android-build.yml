@@ -1,13 +1,16 @@
 name: Build Android APK
-
 on:
-  push:
-    branches: [ "main" ]
   workflow_dispatch:
-
+  push:
+    branches: [ main ]
+    paths:
+      - 'Assets/**'
+      - 'Packages/**'
+      - 'ProjectSettings/**'
+      - '.github/workflows/android-build.yml'
 jobs:
-  build-android:
-    name: Build Unity Android APK
+  buildForAndroid:
+    name: Build Unity for Android
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -15,17 +18,17 @@ jobs:
         with:
           lfs: true
 
-      - name: Build Unity APK
+      - name: Build Android APK
         uses: game-ci/unity-builder@v4
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
-          targetPlatform: Android
-          androidExportType: androidPackage
-          buildName: SyriaLiberation2024
           unityVersion: 2022.3.40f1
+          targetPlatform: Android
+          androidAppBundle: false
+          androidExportType: androidApk
+          buildName: SyriaLiberation2024
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
