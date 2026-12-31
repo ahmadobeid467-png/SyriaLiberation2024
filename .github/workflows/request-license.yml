@@ -12,18 +12,18 @@ jobs:
           mkdir -p alf_out
           docker run --rm \
             -v "$(pwd)/alf_out:/out" \
+            -w /out \
             unityci/editor:2022.3.40f1-base-0 \
             xvfb-run --auto-servernum --server-args='-screen 0 640x480x24' \
             /opt/unity/Editor/Unity \
             -quit -batchmode -nographics \
             -createManualActivationFile \
             -logfile /dev/stdout || true
-          find / -name "*.alf" 2>/dev/null | head -n 20
+          echo "=== FILES IN alf_out ==="
           ls -la alf_out
 
       - name: Upload activation file
-        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: unity-activation-file
-          path: "**/*.alf"
+          path: "alf_out/*.alf"
