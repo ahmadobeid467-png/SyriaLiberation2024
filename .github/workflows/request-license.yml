@@ -5,25 +5,15 @@ jobs:
   requestActivationFile:
     name: Request Activation File
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
-      - name: Generate .alf file via Docker
-        run: |
-          mkdir -p alf_out
-          docker run --rm \
-            -v "$(pwd)/alf_out:/out" \
-            -w /out \
-            unityci/editor:2022.3.40f1-base-0 \
-            xvfb-run --auto-servernum --server-args='-screen 0 640x480x24' \
-            /opt/unity/Editor/Unity \
-            -quit -batchmode -nographics \
-            -createManualActivationFile \
-            -logfile /dev/stdout || true
-          echo "=== FILES IN alf_out ==="
-          ls -la alf_out
+      - name: Request manual activation file
+        id: getManualLicenseFile
+        uses: game-ci/unity-request-activation-file@v2
+        with:
+          unityVersion: 2022.3.40f1
 
-      - name: Upload activation file
+      - name: Expose as artifact
         uses: actions/upload-artifact@v4
         with:
-          name: unity-activation-file
-          path: "alf_out/*.alf"
+          name: ${{ steps.getManualLicenseFile.outputs.filePath }}
+          path: ${{ steps.getManualLicenseFile.outputs.filePath }}
